@@ -144,7 +144,7 @@ Do not edit generated files by hand. They are overwritten.
 
 ## Advanced: external migrations
 
-Use this path only when you need the generated SQL in version control, another migration tool must own the ordering, CI must not have database access, or you need a Laravel `down()` migration.
+Use this path only when you need the generated SQL in version control, you need a Laravel `down()` migration, or CI must not have database access.
 
 ```bash
 php artisan melange:migration --git-ref=origin/main

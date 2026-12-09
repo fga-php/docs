@@ -1,0 +1,77 @@
+---
+title: FGA PHP
+description: Fine-grained authorization for PHP, with framework integrations, FGA clients, and the concepts that connect them.
+template: splash
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { HeroX } from '@six-tech/starlight-theme-six/components';
+
+<HeroX
+  title="Fine-grained authorization for PHP"
+  tagline="One vocabulary for FGA across engines and frameworks. Start with Laravel and Melange, or learn how the model fits your stack."
+  actions={[
+    { text: 'Get started', link: '/getting-started/' },
+    { text: 'Understand FGA', link: '/concepts/fine-grained-authorization/', variant: 'minimal' }
+  ]}
+/>
+
+## Start with what you have
+
+<CardGrid>
+  <LinkCard
+    title="Laravel + Melange"
+    description="The batteries-included integration: PostgreSQL-native checks, policies, gates, and an Artisan workflow."
+    href="/integrations/laravel-melange/"
+  />
+  <LinkCard
+    title="Melange in any PHP app"
+    description="Use the PDO client directly when you want authorization checks inside your existing database."
+    href="/clients/melange/"
+  />
+  <LinkCard
+    title="Bring another engine"
+    description="OpenFGA, AuthZEN, and SpiceDB are welcome. See what exists and how a client fits the core contracts."
+    href="/clients/"
+  />
+  <LinkCard
+    title="Build an integration"
+    description="The architecture and checklist for Symfony, Tempest, or any framework that should feel native."
+    href="/integrations/building-an-integration/"
+  />
+</CardGrid>
+
+## Understand the model
+
+If you know roles and permissions, you already know more about FGA than you think.
+
+<CardGrid>
+  <LinkCard
+    title="From roles to FGA"
+    description="Translate roles, permissions, scopes, and ownership into relationships, step by step."
+    href="/concepts/roles-to-fga/"
+  />
+  <LinkCard
+    title="FGA in 10 minutes"
+    description="Subjects, actions, resources, tuples, and decisions without the vendor tour."
+    href="/concepts/fine-grained-authorization/"
+  />
+</CardGrid>
+
+## Built to grow in two directions
+
+The project is deliberately split between engines and frameworks.
+
+- **New FGA client?** Implement the core evaluator contract, add the capabilities your backend supports, then publish a package.
+- **New framework integration?** Build a thin framework layer and pair it with one or more clients.
+
+[See the compatibility matrix](/start/compatibility/) to understand what is available today, or read [how to add a client](/extending/adding-a-client/).
+
+## Canonical reading
+
+These docs bridge the gap between the project and the sources that explain FGA in depth. Start with the original material:
+
+- [OpenFGA: Fine-grained authorization](https://openfga.dev/docs/fga)
+- [OpenFGA: Authorization concepts](https://openfga.dev/docs/authorization-concepts)
+- [Melange documentation](https://melange.sh/docs)
+- [AuthZEN Authorization API 1.0](https://openid.github.io/authzen/)

@@ -1,0 +1,71 @@
+---
+title: Laravel + Melange
+description: The complete Laravel integration for PostgreSQL-native fine-grained authorization.
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+`fga-php/melange-laravel` is the batteries-included path: a Laravel application, a PostgreSQL database, and Melange compiling your authorization model into SQL functions.
+
+It is the only complete framework integration today, and it is the reference implementation for future integrations.
+
+## What you get
+
+- A `melange` driver registered with Laravel's FGA manager
+- `Fga::allows()`, `Fga::evaluate()`, and batch evaluations
+- `HasFgaIdentity` for Eloquent subjects and resources
+- `FgaPolicy` for explicit, Laravel-idiomatic policies
+- Config-driven gates
+- `accessibleBy()` for query-level filtering
+- Search, explain, expand, and SQL access filters
+- `fga:*` commands for checks, explanations, and search
+- `melange:*` commands for install, validation, migrations, and generation
+- `Fga::fake()` for tests without PostgreSQL
+
+## Requirements
+
+- PHP 8.5 or 8.6
+- Laravel 12 or 13
+- PostgreSQL 14+ with `pdo_pgsql`
+- The Melange CLI 0.11.0 for the `melange:*` commands
+
+## How it fits together
+
+```text
+Application
+  │
+  ├── Fga\Laravel\Facades\Fga
+  │      └── FgaManager
+  │             └── Melange\Client (PDO)
+  │                    └── PostgreSQL functions + melange_tuples view
+  │
+  └── Melange CLI
+         └── compiles melange/schema.fga into SQL
+```
+
+The application talks to the facade or the `Fga\Evaluator` contract. `Melange\Client` is an implementation detail. That boundary is what keeps policies portable if another driver is added later.
+
+## When this is a good fit
+
+- You are already on Laravel and PostgreSQL.
+- You want authorization checks to see uncommitted changes in the current transaction.
+- You do not want to run and operate a separate authorization service.
+- You want the authorization model, migrations, and generated code to live with the rest of the application.
+
+## When to choose something else
+
+- You need a centralized authorization service shared by many languages and services: look at [OpenFGA](/clients/openfga/).
+- You already have a policy decision point that speaks AuthZEN: see [AuthZEN](/clients/authzen/).
+- You are not on Laravel: use the core packages directly and read [Choose your stack](/start/choose-your-stack/).
+
+## Read next
+
+<CardGrid>
+  <LinkCard title="Installation" description="Install the package, publish the stubs, and run a first check." href="/integrations/laravel-melange/installation/" />
+  <LinkCard title="Configuration" description="Every driver, CLI, and generation setting." href="/integrations/laravel-melange/configuration/" />
+  <LinkCard title="Schema & tuples" description="Model the domain and map existing tables into melange_tuples." href="/integrations/laravel-melange/schema-and-tuples/" />
+</CardGrid>
+
+<Aside type="caution" title="Pre-1.0">
+The package is at 0.5.0. Pin the version in `composer.json`, review the changelog before upgrading, and treat the public API as stabilizing rather than stable.
+</Aside>

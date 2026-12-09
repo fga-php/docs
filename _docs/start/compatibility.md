@@ -19,7 +19,7 @@ This page records what exists today and what each package supports. It is intent
 | `fga-php/fga` | 0.3.1 | PHP 8.5 or 8.6 |
 | `fga-php/laravel` | 0.2.1 | PHP 8.5 or 8.6, Laravel 12 or 13 |
 | `fga-php/melange` | 0.4.0 | PHP 8.5 or 8.6, `pdo_pgsql`, PostgreSQL 14+ |
-| `fga-php/melange-laravel` | 0.5.0 | PHP 8.5 or 8.6, Laravel 12 or 13, PostgreSQL 14+, Melange CLI 0.11.0 |
+| `fga-php/melange-laravel` | 0.6.0 | PHP 8.5 or 8.6, Laravel 12 or 13, PostgreSQL 14+, Melange CLI 0.11.0 |
 
 All packages are pre-1.0. A minor release may contain a breaking change. Pin constraints and read the changelog before upgrading.
 

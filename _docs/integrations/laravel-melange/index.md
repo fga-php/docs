@@ -69,4 +69,4 @@ The application talks to the facade or the `Fga\Evaluator` contract. `Melange\Cl
 
 > **Pre-1.0**
 >
-> The package is at 0.5.0. Pin the version in `composer.json`, review the changelog before upgrading, and treat the public API as stabilizing rather than stable.
+> The package is at 0.6.0. Pin the version in `composer.json`, review the changelog before upgrading, and treat the public API as stabilizing rather than stable.

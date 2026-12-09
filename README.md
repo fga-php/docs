@@ -32,7 +32,9 @@ _docs/               documentation pages (Markdown)
 _pages/              landing page and 404 (Blade)
 _media/              logo, favicon, and social image
 config/              Hyde and documentation configuration
-resources/views/     small Blade overrides for branding
+resources/views/fga/ custom topbar, sidebar, and table-of-contents partials
+_media/fga.css       documentation design system
+resources/views/     small Hyde overrides for branding and layout
 bin/                 link checker
 ```
 

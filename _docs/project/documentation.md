@@ -102,11 +102,21 @@ To move to a custom domain later:
 
 ## Theme customization
 
-The site uses Hyde's default documentation theme with fga-php branding:
+The documentation shell has its own design system:
 
-- the organization avatar in `_media/logo.jpg`
-- favicon and social image in `_media/`
-- custom landing page in `_pages/index.blade.php`
-- small Blade overrides in `resources/views/vendor/hyde/`
+- `_media/fga.css` contains the palette, typography, topbar, sidebar, article, and right-hand table-of-contents styles.
+- `resources/views/fga/` contains the topbar, left navigation, and right TOC partials.
+- `resources/views/vendor/hyde/layouts/docs.blade.php` assembles the three-column documentation layout.
+- `_pages/index.blade.php` is the landing page.
+- `resources/views/vendor/hyde/` contains small overrides for the site head and landing navigation.
+
+The docs layout has:
+
+1. A fixed topbar with primary navigation, search, and theme toggle.
+2. A sticky left sidebar with grouped documentation navigation.
+3. A sticky right sidebar generated from the current page's headings.
+4. A scroll-spy script that highlights the active section in the right sidebar.
+
+The organization avatar lives in `_media/logo.jpg`; the favicon and social image are in `_media/`.
 
 Hyde's views can be published and customized further with `php hyde publish:views`. Prefer configuration and small overrides over copying the entire theme.

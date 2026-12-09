@@ -1,0 +1,615 @@
+:root {
+    --fga-ink: #102a30;
+    --fga-paper: #f4f1e8;
+    --fga-surface: #fbf9f3;
+    --fga-muted: #5c6b6d;
+    --fga-line: rgba(16, 42, 48, 0.16);
+    --fga-line-strong: rgba(16, 42, 48, 0.32);
+    --fga-accent: #e8490f;
+    --fga-accent-soft: rgba(232, 73, 15, 0.09);
+    --fga-gold: #d9a72e;
+    --fga-code: #0d1f24;
+    --fga-code-ink: #e9f0ec;
+    --fga-topbar: rgba(244, 241, 232, 0.94);
+    --fga-shadow: 0 18px 45px rgba(16, 42, 48, 0.08);
+    --fga-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html.dark {
+    --fga-ink: #edf4f2;
+    --fga-paper: #081417;
+    --fga-surface: #0e2024;
+    --fga-muted: #9fb4b3;
+    --fga-line: rgba(237, 244, 242, 0.14);
+    --fga-line-strong: rgba(237, 244, 242, 0.28);
+    --fga-accent: #ff7a45;
+    --fga-accent-soft: rgba(255, 122, 69, 0.12);
+    --fga-gold: #f5c542;
+    --fga-code: #061013;
+    --fga-code-ink: #e9f0ec;
+    --fga-topbar: rgba(8, 20, 23, 0.94);
+    --fga-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+body,
+body#app,
+body#hyde-docs {
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    background: var(--fga-paper);
+    color: var(--fga-ink);
+}
+
+.fga-topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 4.5rem;
+    border-bottom: 1px solid var(--fga-line);
+    background: var(--fga-topbar);
+    backdrop-filter: blur(14px);
+}
+
+.fga-topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    width: min(100%, 96rem);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.fga-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: 0 0 auto;
+    color: var(--fga-ink);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.fga-brand img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.4rem;
+}
+
+.fga-brand-sub {
+    margin-left: 0.15rem;
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--fga-line);
+    color: var(--fga-muted);
+    font-family: var(--fga-mono);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+}
+
+.fga-topnav {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    font-family: var(--fga-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.fga-topnav a {
+    color: var(--fga-muted);
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.fga-topnav a:hover,
+.fga-topnav a.is-active {
+    color: var(--fga-accent);
+}
+
+.fga-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-left: auto;
+}
+
+.fga-search-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--fga-line);
+    background: transparent;
+    color: var(--fga-muted);
+    font-family: var(--fga-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+}
+
+.fga-search-button:hover {
+    border-color: var(--fga-line-strong);
+    color: var(--fga-ink);
+}
+
+.fga-search-button kbd {
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--fga-line);
+    border-radius: 0.2rem;
+    font-size: 0.62rem;
+}
+
+.fga-theme-toggle {
+    color: var(--fga-muted) !important;
+}
+
+.fga-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--fga-line);
+    color: var(--fga-ink);
+    cursor: pointer;
+}
+
+.fga-docs {
+    min-height: 100vh;
+    padding-top: 4.5rem;
+    background: var(--fga-paper);
+}
+
+.fga-shell {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    width: min(100%, 96rem);
+    min-height: calc(100vh - 4.5rem);
+    margin: 0 auto;
+}
+
+.fga-sidebar {
+    position: sticky;
+    top: 4.5rem;
+    align-self: start;
+    height: calc(100vh - 4.5rem);
+    overflow-y: auto;
+    padding: 1.4rem 1rem 2rem;
+    border-right: 1px solid var(--fga-line);
+    background: var(--fga-surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--fga-line-strong) transparent;
+}
+
+.fga-sidebar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 0.6rem 1rem;
+    border-bottom: 1px solid var(--fga-line);
+    margin-bottom: 1.1rem;
+}
+
+.fga-kicker {
+    font-family: var(--fga-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.fga-sidebar-meta {
+    color: var(--fga-muted);
+    font-family: var(--fga-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fga-nav-group {
+    margin: 0 0 1.35rem;
+}
+
+.fga-nav-group-title {
+    margin: 0 0 0.45rem;
+    padding: 0 0.55rem;
+    color: var(--fga-muted);
+    font-family: var(--fga-mono);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.fga-nav-link {
+    display: block;
+    padding: 0.38rem 0.55rem;
+    border-left: 2px solid transparent;
+    color: var(--fga-ink);
+    font-size: 0.88rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.fga-nav-link:hover {
+    color: var(--fga-accent);
+    background: var(--fga-accent-soft);
+}
+
+.fga-nav-link.is-active {
+    border-left-color: var(--fga-accent);
+    background: var(--fga-accent-soft);
+    color: var(--fga-accent);
+    font-weight: 650;
+}
+
+.fga-sidebar-foot {
+    margin-top: 1.5rem;
+    padding: 1rem 0.55rem 0;
+    border-top: 1px solid var(--fga-line);
+    color: var(--fga-muted);
+    font-family: var(--fga-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+}
+
+.fga-sidebar-foot a {
+    color: var(--fga-muted);
+}
+
+.fga-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
+    gap: 3rem;
+    align-items: start;
+    min-width: 0;
+    padding: 3rem 2.5rem 5rem;
+}
+
+.fga-content {
+    min-width: 0;
+    max-width: 49rem;
+}
+
+#document {
+    margin: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+}
+
+.fga-toc {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    font-family: var(--fga-mono);
+    font-size: 0.66rem;
+    line-height: 1.5;
+    scrollbar-width: thin;
+    scrollbar-color: var(--fga-line-strong) transparent;
+}
+
+.fga-toc-title {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--fga-line);
+    color: var(--fga-muted);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.fga-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fga-toc-list .fga-toc-list {
+    margin-left: 0.7rem;
+}
+
+.fga-toc a {
+    display: block;
+    padding: 0.22rem 0 0.22rem 0.7rem;
+    border-left: 1px solid var(--fga-line);
+    color: var(--fga-muted);
+    text-decoration: none;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+
+.fga-toc a:hover,
+.fga-toc a.is-active {
+    border-left-color: var(--fga-accent);
+    color: var(--fga-accent);
+}
+
+.fga-sidebar-backdrop {
+    display: none;
+}
+
+/* The docs article typography */
+.fga-content .prose {
+    max-width: none;
+    color: var(--fga-ink);
+    font-size: 1.01rem;
+    line-height: 1.8;
+}
+
+.fga-content .prose > :first-child {
+    margin-top: 0;
+}
+
+#document h1,
+#document h2,
+#document h3,
+#document h4 {
+    scroll-margin-top: 5.75rem;
+}
+
+.fga-content .prose h1 {
+    margin: 0 0 1.4rem;
+    padding: 0;
+    border: 0;
+    color: var(--fga-ink);
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+.fga-content .prose h2 {
+    margin: 2.6rem 0 1rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--fga-line);
+    color: var(--fga-ink);
+    font-family: var(--fga-mono);
+    font-size: 0.83rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.fga-content .prose h3 {
+    margin: 2rem 0 0.7rem;
+    color: var(--fga-ink);
+    font-size: 1.18rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+.fga-content .prose h4 {
+    font-family: var(--fga-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fga-content .prose p,
+.fga-content .prose li {
+    color: var(--fga-ink);
+}
+
+.fga-content .prose a {
+    color: var(--fga-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.fga-content .prose strong {
+    font-weight: 700;
+}
+
+.fga-content .prose code {
+    padding: 0.1rem 0.3rem;
+    border: 1px solid var(--fga-line);
+    border-radius: 0.2rem;
+    background: var(--fga-accent-soft);
+    color: var(--fga-ink);
+    font-family: var(--fga-mono);
+    font-size: 0.84em;
+}
+
+.fga-content .prose pre {
+    margin: 1.4rem 0;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--fga-line);
+    border-radius: 0.35rem;
+    background: var(--fga-code);
+    color: var(--fga-code-ink);
+    box-shadow: var(--fga-shadow);
+}
+
+.fga-content .prose pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.84rem;
+}
+
+.fga-content .prose blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--fga-accent);
+    background: var(--fga-accent-soft);
+    color: var(--fga-ink);
+    font-style: normal;
+}
+
+.fga-content .prose blockquote p {
+    margin: 0.35rem 0;
+}
+
+.fga-content .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.fga-content .prose thead {
+    border-top: 2px solid var(--fga-ink);
+    border-bottom: 1px solid var(--fga-line-strong);
+}
+
+.fga-content .prose th {
+    padding: 0.6rem 0.5rem;
+    color: var(--fga-ink);
+    font-family: var(--fga-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.fga-content .prose td {
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--fga-line);
+    vertical-align: top;
+}
+
+.fga-content .prose hr {
+    margin: 2rem 0;
+    border-color: var(--fga-line);
+}
+
+.fga-content .prose img {
+    border: 1px solid var(--fga-line);
+}
+
+/* Search modal and default controls */
+#search-menu-button,
+#search-menu-button-mobile {
+    display: none !important;
+}
+
+#search-menu {
+    border: 1px solid var(--fga-line);
+    border-radius: 0.35rem !important;
+    background: var(--fga-surface) !important;
+    color: var(--fga-ink);
+    box-shadow: var(--fga-shadow);
+}
+
+/* Landing uses Hyde's app layout navigation; give it the same masthead language. */
+#main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    border-bottom: 1px solid var(--fga-line);
+    background: var(--fga-topbar);
+    backdrop-filter: blur(14px);
+    box-shadow: none;
+}
+
+#main-navigation a {
+    font-family: var(--fga-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#main-navigation #main-navigation-brand a {
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    letter-spacing: -0.03em;
+}
+
+@media (max-width: 1180px) {
+    .fga-shell {
+        grid-template-columns: 17rem minmax(0, 1fr);
+    }
+
+    .fga-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 2.5rem 2rem 4rem;
+    }
+
+    .fga-toc {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .fga-topnav,
+    .fga-brand-sub {
+        display: none;
+    }
+
+    .fga-menu-toggle {
+        display: inline-flex;
+    }
+
+    .fga-shell {
+        display: block;
+    }
+
+    .fga-sidebar {
+        position: fixed;
+        top: 4.5rem;
+        left: 0;
+        z-index: 50;
+        width: 18rem;
+        height: calc(100vh - 4.5rem);
+        transform: translateX(-102%);
+        transition: transform 220ms ease;
+        box-shadow: var(--fga-shadow);
+    }
+
+    .fga-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .fga-sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 4.5rem 0 0;
+        z-index: 40;
+        background: rgba(6, 16, 19, 0.5);
+        backdrop-filter: blur(2px);
+    }
+
+    .fga-main {
+        padding: 2rem 1.25rem 4rem;
+    }
+
+    .fga-content {
+        max-width: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .fga-topbar-inner {
+        gap: 0.75rem;
+        padding: 0 1rem;
+    }
+
+    .fga-search-button kbd {
+        display: none;
+    }
+
+    .fga-content .prose h1 {
+        font-size: 2.15rem;
+    }
+
+    .fga-content .prose h2 {
+        margin-top: 2rem;
+    }
+}

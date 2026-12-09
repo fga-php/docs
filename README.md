@@ -1,56 +1,61 @@
 # FGA PHP documentation
 
 The documentation site for the [fga-php](https://github.com/fga-php) packages, built with
-[Astro Starlight](https://starlight.astro.build) and the
-[Six Starlight theme](https://github.com/six-tech/Six.StarlightTheme).
+[HydePHP](https://hydephp.com). The landing page is a Blade page at `/`; the guides are Markdown
+files in `_docs/` and are published under `/docs/`.
 
 ## Local development
 
-Requirements: Node.js 22 and pnpm 9.
+Requirements: PHP 8.2+ and Composer.
 
 ```bash
-pnpm install
-pnpm dev
+composer install
+php hyde serve
 ```
 
-The development server runs with a root base path so that links written as `/concepts/...`
-work locally.
+The site is available at `http://localhost:8080`.
 
 ## Build and verify
 
 ```bash
-pnpm check    # Astro and TypeScript checks
-pnpm build    # production build for /docs/
-pnpm links    # internal link and anchor check
-pnpm verify   # all of the above
+composer build
+composer check-links
 ```
 
-The production site is published at <https://fga-php.github.io/docs/>. The build defaults to
-the `/docs` base path. A post-build script prefixes root-relative links, and the link checker
-validates the generated site.
-
-To build for a custom domain at the root, set `DOCS_SITE` and `DOCS_BASE`:
-
-```bash
-DOCS_SITE=https://docs.example.com DOCS_BASE=/ pnpm build
-```
+`composer build` writes the static site to `_site/`. `composer check-links` validates internal
+links and anchors in the compiled output.
 
 ## Content structure
 
-Pages live in `src/content/docs`. The sidebar is defined in `src/sidebar.mjs`.
+```text
+_docs/               documentation pages (Markdown)
+_pages/              landing page and 404 (Blade)
+_media/              logo, favicon, and social image
+config/              Hyde and documentation configuration
+resources/views/     small Blade overrides for branding
+bin/                 link checker
+```
 
-- `start/` — onboarding, compatibility, project map
-- `integrations/` — framework integration guides
-- `clients/` — FGA client guides and engine/protocol introductions
-- `concepts/` — FGA concepts and the roles-to-FGA translation
-- `packages/` — package-level reference for application and package developers
-- `extending/` — guides for adding clients and framework integrations
-- `project/` — repository and documentation information
+The documentation sidebar is generated from `_docs/`. Ordering and grouping come from front
+matter:
 
-## Theme version
+```yaml
+navigation:
+  group: "Start Here"
+  priority: 10
+  label: "Getting started"
+```
 
-The theme is pinned to its tested Astro 5 / Starlight 0.35 stack. Upgrade the theme, Astro, and
-Starlight together, then run `pnpm verify`.
+The public docs URL is `https://fga-php.github.io/docs/`. Internal links use the compiled `.html`
+paths, for example `/docs/getting-started.html`.
+
+## Deployment
+
+GitHub Actions installs PHP and Composer dependencies, runs `php hyde build`, checks the generated
+links, and deploys `_site/` to GitHub Pages.
+
+Repository: `fga-php/fga-php.github.io`  
+Site: `https://fga-php.github.io/`
 
 ## License
 

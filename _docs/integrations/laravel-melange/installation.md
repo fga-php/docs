@@ -53,18 +53,30 @@ melange version
    php artisan melange:validate
    ```
 
-5. Generate a Laravel migration from the schema and run it.
+5. Run your Laravel migrations, then apply the schema with the built-in migration.
 
    ```bash
-   php artisan melange:migration
    php artisan migrate
+   php artisan melange:migrate
    ```
+
+   `php artisan migrate` creates the tuples view and your application tables.
+   `melange:migrate` calls `melange migrate` against the same PostgreSQL
+   connection and installs the compiled functions directly. Melange records
+   the applied schema in `melange_migrations` and skips unchanged schemas.
 
 6. Check a permission.
 
    ```bash
    php artisan fga:check user:alice can_read document:123
    ```
+
+> **Advanced: committed migrations**
+>
+> If your team needs the generated SQL in version control, use
+> `php artisan melange:migration` instead of `melange:migrate`, review the
+> generated file in `database/migrations`, and apply it with
+> `php artisan migrate`. Pick one strategy per database; do not mix them.
 
 ## A minimal working model
 
@@ -98,7 +110,7 @@ DB::unprepared(<<<'SQL'
 SQL);
 ```
 
-After `php artisan migrate`, checking `user:alice can_read document:123` returns true when `documents.owner_id` for document 123 is Alice's identifier.
+After `php artisan migrate` and `php artisan melange:migrate`, checking `user:alice can_read document:123` returns true when `documents.owner_id` for document 123 is Alice's identifier.
 
 ## Generated code
 

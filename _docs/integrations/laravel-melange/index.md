@@ -22,7 +22,7 @@ It is the only complete framework integration today, and it is the reference imp
 - `accessibleBy()` for query-level filtering
 - Search, explain, expand, and SQL access filters
 - `fga:*` commands for checks, explanations, and search
-- `melange:*` commands for install, validation, migrations, and generation
+- `melange:*` commands for install, validation, built-in migrations, optional committed migrations, and generation
 - `Fga::fake()` for tests without PostgreSQL
 
 ## Requirements

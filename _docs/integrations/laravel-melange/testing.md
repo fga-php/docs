@@ -140,7 +140,26 @@ final class MelangeAuthorizationTest extends TestCase
 }
 ```
 
-The test database must have both the Melange migration and the tuples-view migration applied. `RefreshDatabase` handles that if they live in `database/migrations`.
+The test database must have the tuples view and the generated functions applied.
+
+- **External migrations:** `RefreshDatabase` handles both because the generated SQL lives in `database/migrations`.
+- **Built-in migrations:** `RefreshDatabase` only handles the tuples view. Add a hook that runs the Melange migration after the database is refreshed:
+
+```php
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+abstract class TestCase extends BaseTestCase
+{
+    use RefreshDatabase;
+
+    protected function afterRefreshingDatabase(): void
+    {
+        $this->artisan('melange:migrate')->assertSuccessful();
+    }
+}
+```
+
+The test environment needs the Melange CLI for that hook.
 
 ## CI recipe
 
@@ -160,7 +179,7 @@ steps:
   - run: php artisan test
 ```
 
-Install the Melange CLI in the job before `melange:validate`. If the generated migration is committed, the test job does not need to run `melange:migration`; it only needs to apply migrations.
+Install the Melange CLI in the job before `melange:validate`. With built-in migrations, the test suite also needs the CLI for the `afterRefreshingDatabase()` hook. With committed external migrations, the test job only needs to apply Laravel migrations.
 
 > **Do not use the fake to test the model**
 >

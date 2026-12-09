@@ -186,7 +186,7 @@ This is a starting point, not a universal translation. Review the model against 
 
 4. **Build the tuples view.** Map existing tables. Keep the view readable and test it with `SELECT * FROM melange_tuples LIMIT 20`.
 
-5. **Generate and migrate.** Validate the model, generate the SQL, and apply it in staging.
+5. **Apply the model.** Validate it, run the built-in migration (or generate SQL for review), and apply it in staging.
 
 6. **Shadow mode.** Call FGA alongside the existing authorization code and log disagreements. Do not enforce yet.
 

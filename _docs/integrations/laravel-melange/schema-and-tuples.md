@@ -182,14 +182,15 @@ define viewer: [user, user:*]
 
 1. Edit `melange/schema.fga`.
 2. Run `php artisan melange:validate`.
-3. Run `php artisan melange:migration`.
-4. Review the generated migration.
-5. Run `php artisan migrate`.
-6. Run `php artisan melange:generate` if you want updated relation constants and accessible-function names.
+3. Run `php artisan melange:migrate` to apply the compiled functions.
+4. Run `php artisan migrate` if you also changed the `melange_tuples` view or application tables.
+5. Run `php artisan melange:generate` if you want updated relation constants and accessible-function names.
+
+If you use external migrations, replace step 3 with `php artisan melange:migration --git-ref=origin/main`, review the generated migration, and run `php artisan migrate`.
 
 > **The view and model are a pair**
 >
-> A relation in the model with no rows in the view is a valid model with no grants. A view row whose relation the model does not define is ignored by the generated lookups. Change both together, and keep the migration review in the same pull request as the schema change.
+> A relation in the model with no rows in the view is a valid model with no grants. A view row whose relation the model does not define is ignored by the generated lookups. Change both together, and keep the schema change, tuples-view migration, and any committed external migration in the same pull request.
 
 ## Performance belongs to the source tables
 

@@ -70,7 +70,7 @@ A driver entry selects a driver and passes the remaining values to that driver's
 
 | Key | Env var | Default | Purpose |
 | --- | --- | --- | --- |
-| `connection` | `FGA_DB_CONNECTION` | `null` (default connection) | Laravel database connection used by the client. |
+| `connection` | `FGA_DB_CONNECTION` | `null` (default connection) | Laravel database connection used by the client and `melange:migrate`. |
 | `database_schema` | `FGA_DATABASE_SCHEMA` | `''` (search path) | Schema holding Melange functions and `melange_tuples`. |
 | `accessible_functions` | — | `[]` | Map of `type.relation` to generated accessible function names. |
 | `cli.binary` | `FGA_MELANGE_BINARY` | `melange` | Melange executable. |
@@ -81,6 +81,8 @@ A driver entry selects a driver and passes the remaining values to that driver's
 | `generate.config_path` | `FGA_GENERATE_CONFIG` | `config/fga-generated.php` | Generated accessible-function map. |
 
 `accessible_functions` is usually left empty in `config/fga.php`. The generated map from `config/fga-generated.php` is merged over it by the service provider.
+
+`connection` is used by both the runtime client and `melange:migrate`. The command reads that connection's configuration and passes a PostgreSQL connection string to the Melange CLI, so keep database credentials out of `melange.yaml`. Use `--database=` on the command to target another Laravel connection for one run.
 
 ## Custom database schema
 
@@ -130,7 +132,7 @@ FGA_DATABASE_SCHEMA=
 FGA_MELANGE_BINARY=/usr/local/bin/melange
 ```
 
-Keep the Melange CLI out of the web runtime if you only generate migrations in CI. The application does not need the binary to evaluate permissions; it only needs the generated SQL functions.
+Keep the Melange CLI out of the web runtime. The application does not need the binary to evaluate permissions; it only needs the generated SQL functions. The CLI is a deploy-time dependency for `melange:migrate`, or a CI dependency when you generate external migrations.
 
 > **Config cache**
 >

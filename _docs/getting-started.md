@@ -30,8 +30,8 @@ Edit `melange/schema.fga` and the generated tuples-view migration, then:
 
 ```bash
 php artisan melange:validate
-php artisan melange:migration
 php artisan migrate
+php artisan melange:migrate
 ```
 
 Check a permission:

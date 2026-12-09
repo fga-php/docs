@@ -12,10 +12,12 @@ navigation:
 
 - [ ] Pin `fga-php/*` versions in `composer.json`.
 - [ ] Run `php artisan melange:validate` in CI.
-- [ ] Commit the reviewed Melange migration with every schema change.
 - [ ] Run `php artisan migrate --force` during release.
-- [ ] Keep the Melange CLI out of web runtime unless a runtime feature needs it.
+- [ ] Run `php artisan melange:migrate --force` after the Laravel migrations, or commit and apply an external Melange migration instead.
+- [ ] Review `php artisan melange:migrate --dry-run` in staging before a production schema change.
+- [ ] Keep the Melange CLI out of web runtime; it is a deploy-time dependency for built-in migrations.
 - [ ] Set `FGA_DB_CONNECTION` to the intended PostgreSQL connection.
+- [ ] Run the Laravel migrations and the Melange migration against the same connection.
 - [ ] Set `FGA_DATABASE_SCHEMA` and the connection `search_path` together when using a custom schema.
 - [ ] Index the source tables behind `melange_tuples`.
 - [ ] Cache configuration after deploy.
@@ -48,7 +50,7 @@ Contextual tuples are request-scoped: the client creates a temporary view, runs 
 
 - Treat the database role used by the application as the authorization boundary.
 - Do not expose `melange_tuples` directly to end users.
-- Review generated SQL migrations; a schema change can widen access.
+- Review the SQL that will run, using `melange:migrate --dry-run` or the committed external migration; a schema change can widen access.
 - Fail closed when the authorization system throws an exception.
 - Do not log full tuples or trace payloads if they contain sensitive identifiers.
 - Keep the Melange CLI credentials and database access out of build artifacts.
@@ -79,7 +81,7 @@ The client cannot find `melange_tuples` on the connection's search path.
 
 The generated Melange functions are missing.
 
-- Run `php artisan melange:migration` and `php artisan migrate`.
+- Run `php artisan melange:migrate` (built-in) or `php artisan melange:migration` plus `php artisan migrate` (external).
 - Confirm the migration ran on the same database and schema the client uses.
 - Check that the schema is on the search path.
 
@@ -116,7 +118,7 @@ The exception message names the operation. See [Limits & errors](/docs/clients/m
 1. Look for broad grants, wildcards, or parent relations.
 2. Inspect the tuples view for a join that produces more rows than intended.
 3. Run `fga:explain` and inspect the evidence.
-4. Review the generated migration for an accidental relation change.
+4. Review the applied SQL with `melange:migrate --dry-run`, or review the committed external migration, for an accidental relation change.
 
 ### Stale behavior after deploy
 
@@ -131,8 +133,8 @@ Then rerun the smoke check. Long-running workers may still hold an old applicati
 ## Rollback strategy
 
 - Deploy application code and schema changes together.
-- Keep the previous generated migration available.
-- Test `migrate:rollback` on staging before relying on it.
+- **Built-in migrations:** there is no Laravel `down()` migration. Check out the previous `melange/schema.fga`, run `php artisan melange:migrate`, and deploy the matching application code.
+- **External migrations:** keep the previous generated migration available and test `migrate:rollback` on staging before relying on it.
 - If a rollback removes a relation still referenced by code, roll back the application first or deploy a compatibility release.
 
 ## Canonical reading

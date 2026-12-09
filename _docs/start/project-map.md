@@ -53,7 +53,7 @@ Use it when you want Laravel ergonomics with a driver that is not Melange, or wh
 
 ### `melange-laravel`
 
-This is the productized combination. It registers the `melange` driver in the Laravel manager and adds the Melange-specific workflow: install stubs, validate the schema, generate a migration, and generate relation constants.
+This is the productized combination. It registers the `melange` driver in the Laravel manager and adds the Melange-specific workflow: install stubs, validate the schema, apply the built-in migration (or generate committed SQL), and generate relation constants.
 
 Use it when you want the batteries-included Laravel experience.
 

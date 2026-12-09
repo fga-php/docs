@@ -8,7 +8,7 @@ navigation:
 
 # fga-php/melange-laravel
 
-`fga-php/melange-laravel` is the composition package. It connects Melange to `fga-php/laravel` and adds the schema-to-migration workflow.
+`fga-php/melange-laravel` is the composition package. It connects Melange to `fga-php/laravel` and adds the schema-to-database workflow.
 
 **For application developers:** install this package and follow the [Laravel + Melange guide](/docs/integrations/laravel-melange/index.html). You rarely need the internals.
 
@@ -54,10 +54,11 @@ The package also publishes the schema and CLI config under the `melange-stubs` t
 
 - `melange:install`
 - `melange:validate`
-- `melange:migration`
+- `melange:migrate` (default)
+- `melange:migration` (advanced: committed SQL)
 - `melange:generate`
 
-The commands shell out to the Melange CLI configured under `fga.drivers.melange.cli`.
+The commands shell out to the Melange CLI configured under `fga.drivers.melange.cli`. `melange:migrate` resolves the configured Laravel connection and passes a PostgreSQL connection string to the CLI.
 
 ## Generated files
 

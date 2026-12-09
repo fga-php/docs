@@ -81,7 +81,8 @@ Options:
 | --- | --- |
 | `php artisan melange:install` | Publish `config/fga.php`, `melange/schema.fga`, `melange.yaml`, and the tuples-view migration. |
 | `php artisan melange:validate` | Validate the OpenFGA schema with the Melange CLI. |
-| `php artisan melange:migration` | Compile the schema into a reviewable Laravel migration. |
+| `php artisan melange:migrate` | Apply the schema with the built-in Melange migration (default). |
+| `php artisan melange:migration` | Compile the schema into a reviewable Laravel migration (advanced). |
 | `php artisan melange:generate` | Generate relation constants and accessible-function names. |
 
 ### `melange:install`
@@ -93,7 +94,27 @@ php artisan melange:install --force
 
 `--force` overwrites existing files. Without it, existing files are skipped with a warning.
 
-### `melange:migration`
+### `melange:migrate`
+
+```bash
+php artisan melange:migrate
+php artisan melange:migrate --database=pgsql
+php artisan melange:migrate --dry-run
+php artisan melange:migrate --reapply
+php artisan melange:migrate --if-deployed-checksum=abc123
+```
+
+This is the default migration path. The command resolves the configured Laravel connection, passes its PostgreSQL connection string to `melange migrate`, and records the applied schema in `melange_migrations`. It is not a Laravel migration: `migrate:status` and `migrate:rollback` do not manage it.
+
+| Option | Purpose |
+| --- | --- |
+| `--database=` | Laravel connection to use. Defaults to `fga.drivers.melange.connection`, then `database.default`. |
+| `--dry-run` | Print the SQL without applying it. |
+| `--reapply` | Re-apply even if unchanged and drop removed functions with `CASCADE`. Maps to Melange's `--force`. |
+| `--if-deployed-checksum=` | Apply only if the deployed schema checksum matches. |
+| `--force` | Laravel's production confirmation flag. |
+
+### `melange:migration` (advanced)
 
 ```bash
 php artisan melange:migration
@@ -101,7 +122,7 @@ php artisan melange:migration --name=documents
 php artisan melange:migration --git-ref=origin/main
 ```
 
-`--git-ref` asks Melange to compare against a Git ref and generate only the changes since that point. This is useful in CI or when the schema is reviewed in a branch.
+Use this command only when you need to commit the generated SQL. It writes a Laravel migration instead of applying the schema directly. `--git-ref` asks Melange to compare against a Git ref and generate only the changes since that point. This is useful in CI or when the schema is reviewed in a branch.
 
 ### `melange:generate`
 

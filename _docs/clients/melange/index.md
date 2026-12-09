@@ -46,11 +46,15 @@ melange version
 melange migrate
 ```
 
-Or generate SQL and apply it with your own migration tool:
+**Advanced:** generate SQL and apply it with your own migration tool when the
+generated migrations must be committed:
 
 ```bash
 melange generate migration --schema melange/schema.fga --up
 ```
+
+For Laravel, `fga-php/melange-laravel` provides `php artisan melange:migrate`
+for the built-in path.
 
 The database must provide:
 

@@ -9,11 +9,31 @@
     @include('hyde::components.skip-to-content-button')
     @include('fga.topbar')
 
+    @php
+        $docsContext = \App\Support\DocsContext::current();
+        $breadcrumbs = \App\Support\DocsContext::breadcrumbs($docsContext);
+    @endphp
+
     <div class="fga-shell">
         @include('fga.sidebar')
 
         <main id="content" class="fga-main">
             <div class="fga-content">
+                @if($breadcrumbs !== [])
+                    <nav class="fga-breadcrumb" aria-label="Breadcrumb">
+                        @foreach($breadcrumbs as $crumb)
+                            @if(! $loop->last && $crumb['url'])
+                                <a href="{{ $crumb['url'] }}">{{ $crumb['label'] }}</a>
+                            @else
+                                <span>{{ $crumb['label'] }}</span>
+                            @endif
+                            @if(! $loop->last)
+                                <span class="fga-breadcrumb-sep">/</span>
+                            @endif
+                        @endforeach
+                    </nav>
+                @endif
+
                 @include('hyde::components.docs.documentation-article')
             </div>
 

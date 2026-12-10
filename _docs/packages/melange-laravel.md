@@ -2,15 +2,15 @@
 title: "fga-php/melange-laravel"
 description: "The Melange driver and Artisan workflow for the Laravel integration."
 navigation:
-  priority: 74
+  group: "Packages"
+  priority: 50
   label: "fga-php/melange-laravel"
 ---
-
 # fga-php/melange-laravel
 
 `fga-php/melange-laravel` is the composition package. It connects Melange to `fga-php/laravel` and adds the schema-to-database workflow.
 
-**For application developers:** install this package and follow the [Laravel + Melange guide](/docs/integrations/laravel-melange/index.html). You rarely need the internals.
+**For application developers:** install this package and follow the [Laravel + Melange guide](/melange/laravel/latest/docs/). You rarely need the internals.
 
 **For package authors:** use it as the reference for a productized integration.
 

@@ -22,7 +22,11 @@
         }
     },
     "scripts": {
-        "build": "php hyde build --no-interaction",
+        "build": [
+            "php hyde build --no-interaction",
+            "php bin/build-search.php",
+            "php bin/build-redirects.php"
+        ],
         "check-links": "php bin/check-links.php",
         "post-autoload-dump": [
             "@php -r \"@unlink('./app/storage/framework/cache/packages.php');\"",

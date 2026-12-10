@@ -1,22 +1,37 @@
 ---
 title: "Documentation & deployment"
-description: "Run this site locally, add pages, and publish it to GitHub Pages."
+description: "Run this site locally, add a tool/framework/version, and publish it to GitHub Pages."
 navigation:
-  priority: 90
+  group: "Project"
+  priority: 10
   label: "Documentation & deployment"
 ---
-
 # Documentation & deployment
 
-This site is a [HydePHP](https://hydephp.com) project. The landing page is a Blade page at `/`; the guides live in `_docs/` and are published under `/docs/`. The site is deployed to GitHub Pages at `https://fga-php.github.io/`.
+This site is a [HydePHP](https://hydephp.com) project. It is deployed to GitHub Pages at `https://fga-php.github.io/`.
 
-## Requirements
+## URL structure
 
-- PHP 8.2 or newer
-- Composer
-- No Node.js requirement for the default theme
+The documentation is organized around tools, frameworks, and versions:
+
+```text
+/                                           Landing
+/melange                                    Tool home
+/melange/laravel                            Framework home
+/melange/laravel/latest/docs                Documentation home
+/melange/laravel/latest/docs/installation   Documentation page
+/melange/vanilla/latest/docs                Another framework
+/guides                                     Global FGA guides
+/packages                                   Package reference
+/contribute                                 Contribution guides
+```
+
+`latest` is a real documentation tree. Older versions can be added as sibling trees
+without changing the docs shell.
 
 ## Local development
+
+Requirements: PHP 8.2+ and Composer.
 
 ```bash
 composer install
@@ -28,95 +43,93 @@ The site is available at `http://localhost:8080`.
 ## Build
 
 ```bash
-php hyde build
+composer build
+composer check-links
 ```
 
-The static site is written to `_site/`. The build generates:
+`composer build` does three things:
 
-- the Blade landing page at `_site/index.html`
-- documentation pages under `_site/docs/`
-- the documentation search index
-- the sitemap
+1. Compiles the Hyde site into `_site/`.
+2. Rebuilds `search.json` with full, nested destinations.
+3. Generates redirects for the old `/docs/...` URLs.
+
+The link checker understands Hyde's clean URLs.
 
 ## Content structure
 
 ```text
 _docs/
-├── getting-started.md
-├── start/            onboarding and compatibility
-├── integrations/     framework guides
-├── clients/          client and engine pages
-├── concepts/         FGA concepts
-├── packages/         package reference
-├── extending/        contribution guides
-└── project/          this page
+├── melange/
+│   ├── laravel/latest/docs/       Laravel + Melange docs
+│   └── vanilla/latest/docs/       PHP Vanilla + Melange docs
+├── guides/                        Tool-independent FGA guides
+├── packages/                      Package reference
+├── contribute/                    Contribution guides
+└── project/                       This section
 
 _pages/
-├── index.blade.php   landing page
-└── 404.blade.php     not-found page
+├── index.blade.php                Landing
+├── melange/                        Tool and framework homes
+├── openfga/
+├── authzen/
+└── spicedb/
 
-_media/               logo, favicon, and social image
-config/               Hyde and documentation configuration
-resources/views/      optional Blade overrides
+_media/fga.css                     Design system
+resources/views/fga/               Topbar, sidebar, TOC, and landing partials
+resources/views/vendor/hyde/       Hyde layout overrides
+config/documentation.php           Tools, frameworks, and versions
+app/Support/DocsContext.php         Route context and navigation
+bin/build-search.php               Nested search index
+bin/build-redirects.php            Legacy URL redirects
 ```
 
-The documentation sidebar is generated from `_docs/`. Page order and grouping come from front matter:
+## Adding a tool
 
-```yaml
-navigation:
-  group: "Start Here"
-  priority: 10
-  label: "Getting started"
-```
+1. Add the tool to `config/documentation.php`.
+2. Add a tool home under `_pages/<tool>/index.blade.php`.
+3. When a client exists, add framework entries and a docs tree under
+   `_docs/<tool>/<framework>/latest/docs/`.
+4. Add the framework home under `_pages/<tool>/<framework>/index.blade.php`.
+5. Add legacy redirects if the tool replaces an old docs path.
+6. Run `composer build` and `composer check-links`.
 
-Lower priority numbers appear first. Use a page's front matter rather than a hand-written sidebar.
+The topbar and landing cards read the tool map automatically.
 
-## Links
+## Adding a framework
 
-Internal links point at the compiled `.html` files:
+1. Add the framework to the tool's `frameworks` entry with its name, package,
+   icon, and version.
+2. Add `_docs/<tool>/<framework>/latest/docs/` with the same front matter
+   conventions.
+3. Add a framework home page.
+4. Add a `docs_links` array and quickstart if the framework home should link to
+   specific pages.
+5. Add an icon partial under `resources/views/fga/icons/` if the framework is new.
+6. Build and check links.
 
-```md
-[Roles to FGA](/docs/concepts/roles-to-fga.html)
-```
+## Adding a version
 
-Use the full public path (`/docs/...`) so links work from the landing page and from nested documentation pages.
+1. Copy the current docs tree to `_docs/<tool>/<framework>/<version>/docs/`.
+2. Add the version to `config/documentation.php` with its package version.
+3. Add version-specific redirects if URLs changed.
+4. Build and check links.
 
-## Deployment
+`latest` remains the landing target for tool and framework homes.
 
-The GitHub Actions workflow:
+## Legacy URLs
 
-1. Installs PHP and Composer dependencies.
-2. Runs `php hyde build`.
-3. Uploads `_site` as a Pages artifact.
-4. Deploys to GitHub Pages.
+The old `/docs/...` URLs are generated as static HTML redirects by
+`bin/build-redirects.php`. Add new entries to that map whenever an existing page
+moves.
 
-Create the repository as `fga-php.github.io`, set **Settings → Pages → Source** to **GitHub Actions**, and push `main`.
+## Theme and shell
 
-## Custom domain
+The site uses a custom Hyde documentation shell:
 
-To move to a custom domain later:
+- fixed topbar with tool navigation, search, and theme toggle
+- left sidebar with framework/version selectors and grouped navigation
+- right sidebar with a scroll-spy table of contents
+- editorial typography from Bricolage Grotesque and IBM Plex Mono
 
-1. Set `SITE_URL` to the new domain in the deploy workflow.
-2. Add `_media/CNAME` or configure the domain in GitHub Pages.
-3. Rebuild and verify the sitemap and canonical URLs.
-
-## Theme customization
-
-The documentation shell has its own design system:
-
-- `_media/fga.css` contains the palette, typography, topbar, sidebar, article, and right-hand table-of-contents styles.
-- `resources/views/fga/` contains the topbar, left navigation, and right TOC partials.
-- `resources/views/vendor/hyde/layouts/docs.blade.php` assembles the three-column documentation layout.
-- `_pages/index.blade.php` is the landing page.
-- `resources/views/vendor/hyde/` contains small overrides for the site head and landing navigation.
-
-The docs layout has:
-
-1. A fixed topbar with primary navigation, search, and theme toggle.
-2. A sticky left sidebar with grouped documentation navigation.
-3. A sticky right sidebar generated from the current page's headings.
-4. A scroll-spy script that highlights the active section in the right sidebar.
-
-The organization avatar lives in `_media/logo.jpg`; the favicon and social image are in `_media/`.
-
-Hyde's views can be published and customized further with `php hyde publish:views`. Prefer configuration and small overrides over copying the entire theme.
+The palette, typography, and layout styles live in `_media/fga.css`. Shell
+partials live in `resources/views/fga/`.

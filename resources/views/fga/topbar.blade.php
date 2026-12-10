@@ -1,5 +1,6 @@
 @php
-    $routeKey = $page->getRouteKey();
+    $context = \App\Support\DocsContext::current();
+    $tools = config('documentation.tools', []);
 @endphp
 
 <header class="fga-topbar">
@@ -11,10 +12,23 @@
         </a>
 
         <nav class="fga-topnav" aria-label="Primary navigation">
-            <a href="/docs/index.html" @class(['is-active' => $routeKey === 'docs/index'])>Docs</a>
-            <a href="/docs/integrations/index.html" @class(['is-active' => str_starts_with($routeKey, 'docs/integrations')])>Integrations</a>
-            <a href="/docs/clients/index.html" @class(['is-active' => str_starts_with($routeKey, 'docs/clients')])>Clients</a>
-            <a href="/docs/packages/index.html" @class(['is-active' => str_starts_with($routeKey, 'docs/packages')])>Packages</a>
+            <div class="fga-dropdown" x-data="{ open: false }" @click.away="open = false">
+                <button type="button" class="fga-nav-dropdown" @click="open = ! open" :aria-expanded="open">
+                    Tools
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="fga-dropdown-menu" x-show="open" x-cloak>
+                    @foreach($tools as $slug => $tool)
+                        <a href="/{{ $slug }}" @class(['is-active' => ($context['tool'] ?? null) === $slug])>
+                            <span>{{ $tool['name'] }}</span>
+                            <small>{{ $tool['status_label'] ?? '' }}</small>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+            <a href="/guides/" @class(['is-active' => str_starts_with($page->getRouteKey(), 'guides')])>Guides</a>
+            <a href="/packages/" @class(['is-active' => str_starts_with($page->getRouteKey(), 'packages')])>Packages</a>
+            <a href="/contribute/" @class(['is-active' => str_starts_with($page->getRouteKey(), 'contribute')])>Contribute</a>
             <a href="https://github.com/fga-php" target="_blank" rel="noopener">GitHub</a>
         </nav>
 

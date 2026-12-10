@@ -81,7 +81,7 @@ return [
     |
     */
 
-    'pretty_urls' => false,
+    'pretty_urls' => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -185,7 +185,7 @@ return [
         \Hyde\Pages\BladePage::class => '',
         \Hyde\Pages\MarkdownPage::class => '',
         \Hyde\Pages\MarkdownPost::class => 'posts',
-        \Hyde\Pages\DocumentationPage::class => 'docs',
+        \Hyde\Pages\DocumentationPage::class => '',
     ],
 
     /*

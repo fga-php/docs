@@ -8,8 +8,8 @@
             .fga-hero {
                 background:
                     radial-gradient(circle at 85% 10%, rgba(245, 197, 66, 0.16), transparent 32rem),
-                    radial-gradient(circle at 15% 90%, rgba(96, 165, 250, 0.12), transparent 30rem),
-                    #0b0d10;
+                    radial-gradient(circle at 15% 90%, rgba(255, 122, 69, 0.12), transparent 30rem),
+                    #0b1c20;
                 color: #f9fafb;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             }
@@ -30,21 +30,31 @@
             .fga-section p.fga-lead { color: #6b7280; margin: 0 0 2rem; }
             .dark .fga-section p.fga-lead { color: #9ca3af; }
             .fga-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-            .fga-card { display: block; padding: 1.4rem; border: 1px solid #e5e7eb; border-radius: .75rem; text-decoration: none; color: inherit; background: #fff; transition: border-color .15s ease, transform .15s ease; }
+            .fga-card { display: flex; flex-direction: column; gap: .45rem; padding: 1.4rem; border: 1px solid #e5e7eb; border-radius: .75rem; text-decoration: none; color: inherit; background: #fff; transition: border-color .15s ease, transform .15s ease; }
             .fga-card:hover { border-color: #9ca3af; transform: translateY(-2px); }
             .dark .fga-card { background: #111827; border-color: #374151; }
             .dark .fga-card:hover { border-color: #6b7280; }
-            .fga-card strong { display: block; font-size: 1.05rem; margin-bottom: .35rem; }
+            .fga-card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+            .fga-card strong { display: block; font-size: 1.08rem; margin-bottom: .1rem; }
             .fga-card span { color: #6b7280; font-size: .95rem; line-height: 1.55; }
             .dark .fga-card span { color: #9ca3af; }
-            .fga-code { background: #111827; color: #e5e7eb; border-radius: .75rem; padding: 1.25rem; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .9rem; line-height: 1.7; }
+            .fga-card-status { flex: 0 0 auto; padding: .24rem .4rem; border: 1px solid currentColor; border-radius: .2rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; letter-spacing: .06em; text-transform: uppercase; color: #d9a72e; }
+            .fga-card-status.is-wanted { color: #e8490f; }
+            .fga-card-meta { margin-top: auto; padding-top: .65rem; color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .62rem; letter-spacing: .03em; text-transform: uppercase; }
+            .dark .fga-card-meta { color: #9ca3af; }
+            .fga-code { background: #0d1f24; color: #e9f0ec; border-radius: .75rem; padding: 1.25rem; overflow-x: auto; font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; line-height: 1.7; }
+            .fga-code-label { display: block; margin-bottom: .5rem; color: #d9a72e; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
             .fga-two { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
             .fga-list { margin: 0; padding-left: 1.15rem; line-height: 1.8; }
-            .fga-links a { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
-            .dark .fga-links a { color: #93c5fd; }
+            .fga-links a { color: #e8490f; text-decoration: underline; text-underline-offset: 2px; }
+            .dark .fga-links a { color: #ff9c75; }
             @media (max-width: 640px) { .fga-hero-inner { padding: 3.5rem 0 3rem; } }
         </style>
     @endpush
+
+    @php
+        $tools = config('documentation.tools', []);
+    @endphp
 
     <section class="fga-hero">
         <div class="fga-wrap">
@@ -53,13 +63,12 @@
                 <div class="fga-eyebrow">Fine-grained authorization for PHP</div>
                 <h1 class="fga-title">One vocabulary for FGA.<br>Every framework and engine.</h1>
                 <p class="fga-tagline">
-                    Start with Laravel and Melange, use the PDO client in any PHP application,
-                    or learn how relationships replace role explosion. The core contracts are
-                    designed to grow with new engines and frameworks.
+                    Start with a tool and a framework, then follow the docs for that exact combination.
+                    The same contracts connect Melange today and the next FGA engine tomorrow.
                 </p>
                 <div class="fga-actions">
-                    <a class="fga-btn fga-btn-primary" href="/docs/getting-started.html">Get started</a>
-                    <a class="fga-btn fga-btn-ghost" href="/docs/concepts/fine-grained-authorization.html">Understand FGA</a>
+                    <a class="fga-btn fga-btn-primary" href="/melange">Start with Melange</a>
+                    <a class="fga-btn fga-btn-ghost" href="/guides/fine-grained-authorization">Understand FGA</a>
                 </div>
             </div>
         </div>
@@ -67,25 +76,61 @@
 
     <section class="fga-section">
         <div class="fga-wrap">
-            <h2>Start with what you have</h2>
-            <p class="fga-lead">Pick a framework integration or use the core packages directly.</p>
+            <h2>Choose your FGA tool</h2>
+            <p class="fga-lead">Each tool has its own home, frameworks, versions, and documentation.</p>
             <div class="fga-grid">
-                <a class="fga-card" href="/docs/integrations/laravel-melange/index.html">
-                    <strong>Laravel + Melange</strong>
-                    <span>The batteries-included integration: PostgreSQL-native checks, policies, gates, and an Artisan workflow.</span>
-                </a>
-                <a class="fga-card" href="/docs/clients/melange/index.html">
-                    <strong>Melange in any PHP app</strong>
-                    <span>Use the PDO client directly when you want authorization checks inside your existing database.</span>
-                </a>
-                <a class="fga-card" href="/docs/clients/index.html">
-                    <strong>Bring another engine</strong>
-                    <span>OpenFGA, AuthZEN, and SpiceDB are welcome. See what exists and how a client fits the core contracts.</span>
-                </a>
-                <a class="fga-card" href="/docs/integrations/building-an-integration.html">
-                    <strong>Build an integration</strong>
-                    <span>The architecture and checklist for Symfony, Tempest, or any framework that should feel native.</span>
-                </a>
+                @foreach($tools as $slug => $tool)
+                    @php
+                        $frameworks = is_array($tool['frameworks'] ?? null) ? $tool['frameworks'] : [];
+                        $frameworkNames = array_map(static fn(array $framework): string => $framework['name'] ?? '', $frameworks);
+                        $status = ($tool['status'] ?? 'wanted') === 'available' ? '' : 'is-wanted';
+                    @endphp
+                    <a class="fga-card" href="/{{ $slug }}">
+                        <div class="fga-card-top">
+                            <strong>{{ $tool['name'] }}</strong>
+                            <span class="fga-card-status {{ $status }}">{{ $tool['status_label'] ?? '' }}</span>
+                        </div>
+                        <span>{{ $tool['description'] ?? '' }}</span>
+                        @if($frameworkNames !== [])
+                            <span class="fga-card-meta">{{ implode(' · ', $frameworkNames) }}</span>
+                        @else
+                            <span class="fga-card-meta">No framework integration yet</span>
+                        @endif
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <section class="fga-section" style="padding-top: 0;">
+        <div class="fga-wrap">
+            <h2>Quick start</h2>
+            <p class="fga-lead">The Melange path is available today in two integrations.</p>
+            <div class="fga-two">
+                <div>
+                    <span class="fga-code-label">Laravel</span>
+                    <pre class="fga-code"><code class="language-bash">composer require fga-php/melange-laravel
+php artisan melange:install
+# edit melange/schema.fga and the tuples view
+php artisan melange:validate
+php artisan melange:migration
+php artisan migrate
+php artisan fga:check user:alice can_read document:123</code></pre>
+                </div>
+                <div>
+                    <span class="fga-code-label">PHP Vanilla</span>
+                    <pre class="fga-code"><code class="language-php">use Fga;
+use Melange;
+
+$client = new Melange\Client($pdo);
+
+$decision = $client->evaluate(Fga\Evaluation\request(
+    Fga\Subject\of('user', 'alice'),
+    Fga\Action\of('can_read'),
+    Fga\Resource\of('document', '123'),
+));</code></pre>
+                    <p class="fga-lead" style="margin-top:1rem;">See the <a href="/melange/vanilla/latest/docs/">Vanilla guide</a> for database setup and configuration.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -97,40 +142,20 @@
                     <h2>Understand the model</h2>
                     <p class="fga-lead">If you know roles and permissions, you already know more about FGA than you think.</p>
                     <ul class="fga-list fga-links">
-                        <li><a href="/docs/concepts/roles-to-fga.html">From roles and permissions to FGA</a> — a practical translation.</li>
-                        <li><a href="/docs/concepts/fine-grained-authorization.html">FGA in 10 minutes</a> — subjects, tuples, and decisions.</li>
-                        <li><a href="/docs/concepts/openfga-model.html">The OpenFGA model</a> — the vocabulary shared by OpenFGA and Melange.</li>
+                        <li><a href="/guides/roles-to-fga">From roles and permissions to FGA</a> — a practical translation.</li>
+                        <li><a href="/guides/fine-grained-authorization">FGA in 10 minutes</a> — subjects, tuples, and decisions.</li>
+                        <li><a href="/guides/openfga-model">The OpenFGA model</a> — the vocabulary shared by OpenFGA and Melange.</li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Quick start</h2>
-                    <p class="fga-lead">The Laravel path, in one block.</p>
-                    <pre class="fga-code"><code class="language-bash">composer require fga-php/melange-laravel
-php artisan melange:install
-# edit melange/schema.fga and the tuples view
-php artisan melange:validate
-php artisan melange:migration
-php artisan migrate
-php artisan fga:check user:alice can_read document:123</code></pre>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="fga-section" style="padding-top: 0;">
-        <div class="fga-wrap">
-            <h2>Built to grow in two directions</h2>
-            <p class="fga-lead">The project is deliberately split between engines and frameworks.</p>
-            <div class="fga-two">
-                <div>
-                    <h3 style="font-weight: 700;">New FGA client?</h3>
-                    <p>Implement the core evaluator contract, add the capabilities your backend supports, then publish a package.</p>
-                    <p class="fga-links"><a href="/docs/extending/adding-a-client.html">Add a client</a></p>
-                </div>
-                <div>
-                    <h3 style="font-weight: 700;">New framework integration?</h3>
-                    <p>Build a thin framework layer and pair it with one or more clients.</p>
-                    <p class="fga-links"><a href="/docs/extending/adding-a-framework.html">Add a framework integration</a></p>
+                    <h2>Built to grow</h2>
+                    <p class="fga-lead">The project is deliberately split between engines and frameworks.</p>
+                    <ul class="fga-list fga-links">
+                        <li><a href="/contribute/adding-a-client">Add an FGA client</a></li>
+                        <li><a href="/contribute/adding-a-framework">Add a framework integration</a></li>
+                        <li><a href="/contribute/roadmap">Read the roadmap</a></li>
+                        <li><a href="/packages/">Browse the packages</a></li>
+                    </ul>
                 </div>
             </div>
         </div>

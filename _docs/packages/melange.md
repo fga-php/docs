@@ -2,10 +2,10 @@
 title: "fga-php/melange"
 description: "The PDO client for Melange's generated PostgreSQL functions."
 navigation:
-  priority: 73
+  group: "Packages"
+  priority: 40
   label: "fga-php/melange"
 ---
-
 # fga-php/melange
 
 `fga-php/melange` implements the core contracts for Melange. It is a thin, explicit layer over PDO and the SQL functions Melange generates.

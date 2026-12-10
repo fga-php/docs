@@ -31,7 +31,7 @@ return [
         'collapsible' => false,
 
         // A string of Markdown to show in the footer. Set to `false` to disable.
-        'footer' => '[Back to home page](/index.html)',
+        'footer' => '[Back to home page](/)',
 
         /*
         |--------------------------------------------------------------------------

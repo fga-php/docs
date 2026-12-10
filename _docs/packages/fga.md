@@ -2,10 +2,10 @@
 title: "fga-php/fga"
 description: "The core contracts and value objects shared by every FGA client and framework."
 navigation:
-  priority: 71
+  group: "Packages"
+  priority: 20
   label: "fga-php/fga"
 ---
-
 # fga-php/fga
 
 `fga-php/fga` is the vocabulary package. It has no framework or backend dependencies beyond PHP and a small PSL type package.
@@ -137,7 +137,7 @@ if ($evaluator instanceof Fga\Expander) {
 }
 ```
 
-`flatten_users()` is a convenience over literal subjects; it is not an authorization decision. See [Search & debugging](/docs/clients/melange/search-and-debug.html).
+`flatten_users()` is a convenience over literal subjects; it is not an authorization decision. See [Search & debugging](/melange/vanilla/latest/docs/search-and-debug).
 
 ## The fake
 

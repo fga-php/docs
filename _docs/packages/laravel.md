@@ -2,10 +2,10 @@
 title: "fga-php/laravel"
 description: "The driver-agnostic Laravel layer: manager, facade, Eloquent identity, policies, gates, commands, and testing."
 navigation:
-  priority: 72
+  group: "Packages"
+  priority: 30
   label: "fga-php/laravel"
 ---
-
 # fga-php/laravel
 
 `fga-php/laravel` is the framework adapter. It knows Laravel, not a backend.
@@ -135,7 +135,7 @@ They work with any driver that implements the relevant capability.
 - Register drivers through `extend()`, not by editing the manager.
 - Bind capabilities in the service provider only if the driver implements them.
 - Keep the fake path backend-free.
-- Add a driver package for each backend; see [Build an integration](/docs/integrations/building-an-integration.html).
+- Add a driver package for each backend; see [Build an integration](/contribute/building-an-integration).
 
 > **Default driver name**
 >

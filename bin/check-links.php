@@ -70,12 +70,24 @@ $resolve = static function (string $base, string $link) use ($site): ?string {
     $normalized = '/' . implode('/', $parts);
 
     if ($normalized === $site || $normalized === $site . '/') {
-        $normalized = $site . '/index.html';
-    } elseif (str_ends_with($normalized, '/')) {
-        $normalized .= 'index.html';
+        return $site . '/index.html';
     }
 
-    $normalized = str_replace('//', '/', $normalized);
+    if (str_ends_with($normalized, '/')) {
+        return $normalized . 'index.html';
+    }
+
+    if (is_file($normalized)) {
+        return $normalized;
+    }
+
+    if (is_file($normalized . '.html')) {
+        return $normalized . '.html';
+    }
+
+    if (is_file($normalized . '/index.html')) {
+        return $normalized . '/index.html';
+    }
 
     return $normalized;
 };

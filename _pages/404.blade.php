@@ -9,7 +9,7 @@
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
             <a href="/" class="px-5 py-3 rounded-lg bg-gray-900 text-white font-bold dark:bg-white dark:text-gray-900">Home</a>
-            <a href="/docs/index.html" class="px-5 py-3 rounded-lg border border-gray-300 font-bold dark:border-gray-600">Documentation</a>
+            <a href="/guides/" class="px-5 py-3 rounded-lg border border-gray-300 font-bold dark:border-gray-600">Documentation</a>
         </div>
     </div>
 @endsection

@@ -2,10 +2,10 @@
 title: "Package map"
 description: "The four packages, their dependency graph, and which one to install."
 navigation:
-  priority: 70
+  group: "Packages"
+  priority: 10
   label: "Package map"
 ---
-
 # Package map
 
 This section is for package developers and curious consumers. Each page explains what a package does, how to use it, and where its extension points are.
@@ -74,6 +74,6 @@ They are pre-1.0. A minor release may contain a breaking change. The integration
 
 ## Contributing
 
-- New backend: [Add an FGA client](/docs/extending/adding-a-client.html)
-- New framework: [Add a framework integration](/docs/extending/adding-a-framework.html) → see [Build an integration](/docs/integrations/building-an-integration.html)
-- Roadmap: [Wanted packages](/docs/extending/roadmap.html)
+- New backend: [Add an FGA client](/contribute/adding-a-client)
+- New framework: [Add a framework integration](/contribute/adding-a-framework) → see [Build an integration](/contribute/building-an-integration)
+- Roadmap: [Wanted packages](/contribute/roadmap)

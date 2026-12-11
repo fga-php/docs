@@ -24,12 +24,12 @@ fga-php/fga
 
 ## The packages
 
-| Package | Repository | Type | Install when |
+| Package | Type | Install when | Links |
 | --- | --- | --- | --- |
-| `fga-php/fga` | [fga-php/fga](https://github.com/fga-php/fga) | Core contracts | You are writing a client, integration, or backend-agnostic code. |
-| `fga-php/laravel` | [fga-php/laravel](https://github.com/fga-php/laravel) | Framework layer | You want Laravel ergonomics with a driver you provide. |
-| `fga-php/melange` | [fga-php/melange](https://github.com/fga-php/melange) | Backend client | You want Melange in any PHP application. |
-| `fga-php/melange-laravel` | [fga-php/melange-laravel](https://github.com/fga-php/melange-laravel) | Complete integration | You want Laravel + Melange. |
+| [`fga-php/fga`](/packages/fga) | Core contracts | You are writing a client, integration, or backend-agnostic code. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/fga "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/fga "Packagist package") |
+| [`fga-php/laravel`](/packages/laravel) | Framework layer | You want Laravel ergonomics with a driver you provide. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/laravel "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/laravel "Packagist package") |
+| [`fga-php/melange`](/packages/melange) | Backend client | You want Melange in any PHP application. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/melange "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/melange "Packagist package") |
+| [`fga-php/melange-laravel`](/packages/melange-laravel) | Complete integration | You want Laravel + Melange. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/melange-laravel "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/melange-laravel "Packagist package") |
 
 ## What belongs where
 

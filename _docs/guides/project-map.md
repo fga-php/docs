@@ -12,12 +12,12 @@ FGA PHP is not one package. It is a small family of packages with deliberately n
 
 ## The pieces
 
-| Repository | Package | Responsibility |
+| Package | Responsibility | Links |
 | --- | --- | --- |
-| [`fga-php/fga`](https://github.com/fga-php/fga) | `fga-php/fga` | Framework- and backend-neutral contracts, requests, decisions, exceptions, and a test fake. |
-| [`fga-php/melange`](https://github.com/fga-php/melange) | `fga-php/melange` | A PDO client that implements those contracts for Melange's generated PostgreSQL functions. |
-| [`fga-php/laravel`](https://github.com/fga-php/laravel) | `fga-php/laravel` | The driver-agnostic Laravel layer: manager, facade, Eloquent identity, policies, gates, commands. |
-| [`fga-php/melange-laravel`](https://github.com/fga-php/melange-laravel) | `fga-php/melange-laravel` | The Melange driver for Laravel plus the schema, migration, and generation workflow. |
+| [`fga-php/fga`](/packages/fga) | Framework- and backend-neutral contracts, requests, decisions, exceptions, and a test fake. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/fga "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/fga "Packagist package") |
+| [`fga-php/melange`](/packages/melange) | A PDO client that implements those contracts for Melange's generated PostgreSQL functions. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/melange "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/melange "Packagist package") |
+| [`fga-php/laravel`](/packages/laravel) | The driver-agnostic Laravel layer: manager, facade, Eloquent identity, policies, gates, commands. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/laravel "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/laravel "Packagist package") |
+| [`fga-php/melange-laravel`](/packages/melange-laravel) | The Melange driver for Laravel plus the schema, migration, and generation workflow. | [![GitHub](/media/icons/github.svg)](https://github.com/fga-php/melange-laravel "GitHub repository")&nbsp;[![Packagist](/media/icons/packagist.svg)](https://packagist.org/packages/fga-php/melange-laravel "Packagist package") |
 
 ## How they depend on each other
 

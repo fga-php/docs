@@ -5,6 +5,7 @@
     $versions = \App\Support\DocsContext::versionOptions($context);
     $isDocs = \App\Support\DocsContext::isDocs($context);
     $toolName = $context['toolConfig']['name'] ?? null;
+    $toolIcon = $context['toolConfig']['icon'] ?? null;
     $frameworkName = $context['frameworkConfig']['name'] ?? null;
     $versionLabel = $context['versionConfig']['label'] ?? null;
     $packageVersion = $context['versionConfig']['package_version'] ?? null;
@@ -15,6 +16,9 @@
     <div class="fga-sidebar-head">
         <span class="fga-kicker">
             @if($isDocs)
+                @if($toolIcon && view()->exists('fga.icons.' . $toolIcon))
+                    <span class="fga-kicker-icon">@include('fga.icons.' . $toolIcon)</span>
+                @endif
                 {{ $toolName }} / {{ $frameworkName }}
             @elseif(($context['type'] ?? null) === 'section')
                 {{ $context['sectionConfig']['name'] }}

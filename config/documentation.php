@@ -22,6 +22,7 @@ return [
     'tools' => [
         'melange' => [
             'name' => 'Melange',
+            'icon' => 'melange',
             'tagline' => 'Authorization inside PostgreSQL.',
             'description' => 'Melange compiles an OpenFGA authorization model into PostgreSQL functions. No HTTP service, no tuple synchronization, and checks see uncommitted rows in the current transaction.',
             'status' => 'available',

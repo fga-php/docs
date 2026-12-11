@@ -199,11 +199,28 @@ body#hyde-docs {
 }
 
 .fga-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-family: var(--fga-mono);
     font-size: 0.66rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+}
+
+.fga-kicker-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--fga-ink);
+}
+
+.fga-kicker-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .fga-sidebar-meta {
@@ -482,6 +499,32 @@ body#hyde-docs {
     padding: 0.55rem 0.5rem;
     border-bottom: 1px solid var(--fga-line);
     vertical-align: top;
+}
+
+.fga-content .prose table td:has(> a > img) {
+    white-space: nowrap;
+}
+
+.fga-content .prose table a > img[src^="/media/icons/"] {
+    display: inline-block;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0 0.4rem 0 0;
+    border: 0;
+    opacity: 0.85;
+    vertical-align: -0.18rem;
+}
+
+.fga-content .prose table a:last-child > img {
+    margin-right: 0;
+}
+
+.fga-content .prose table a:hover > img {
+    opacity: 1;
+}
+
+html.dark .fga-content .prose table img[src$="/github.svg"] {
+    filter: brightness(0) invert(1);
 }
 
 .fga-content .prose hr {

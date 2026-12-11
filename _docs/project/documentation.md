@@ -86,12 +86,15 @@ bin/build-redirects.php            Legacy URL redirects
 ## Adding a tool
 
 1. Add the tool to `config/documentation.php`.
-2. Add a tool home under `_pages/<tool>/index.blade.php`.
-3. When a client exists, add framework entries and a docs tree under
+2. Add a tool icon partial under `resources/views/fga/icons/` and set its
+   `icon` key in the tool entry. The icon appears beside the tool name in the
+   docs sidebar.
+3. Add a tool home under `_pages/<tool>/index.blade.php`.
+4. When a client exists, add framework entries and a docs tree under
    `_docs/<tool>/<framework>/latest/docs/`.
-4. Add the framework home under `_pages/<tool>/<framework>/index.blade.php`.
-5. Add legacy redirects if the tool replaces an old docs path.
-6. Run `composer build` and `composer check-links`.
+5. Add the framework home under `_pages/<tool>/<framework>/index.blade.php`.
+6. Add legacy redirects if the tool replaces an old docs path.
+7. Run `composer build` and `composer check-links`.
 
 The topbar and landing cards read the tool map automatically.
 

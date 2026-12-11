@@ -14,16 +14,15 @@ It is the only complete framework integration today, and it is the reference imp
 
 ## What you get
 
-- A `melange` driver registered with Laravel's FGA manager
-- `Fga::allows()`, `Fga::evaluate()`, and batch evaluations
-- `HasFgaIdentity` for Eloquent subjects and resources
-- `FgaPolicy` for explicit, Laravel-idiomatic policies
-- Config-driven gates
-- `accessibleBy()` for query-level filtering
-- Search, explain, expand, and SQL access filters
-- `fga:*` commands for checks, explanations, and search
-- `melange:*` commands for install, validation, built-in migrations, optional committed migrations, and generation
-- `Fga::fake()` for tests without PostgreSQL
+The package gives your Laravel application a complete authorization layer backed by PostgreSQL. In practice, that means:
+
+- **Permission checks in your application code.** Use the `Fga` facade or the manager to check one permission, evaluate several at once, or retrieve a full decision.
+- **Eloquent models as identities.** Add `HasFgaIdentity` to a model and use it as a subject or resource without constructing identifiers by hand.
+- **Policies and gates in Laravel style.** Extend `FgaPolicy` for explicit policy classes, or define gates from configuration when you want less ceremony.
+- **Query-level filtering.** Use `accessibleBy()` to return only the records a user is allowed to see, instead of checking permissions row by row.
+- **Tools for understanding decisions.** Search relationships, explain why a decision was made, and expand a subject or resource tree.
+- **Artisan workflows.** Manage the Melange schema with `melange:*` commands, and run checks, explanations, and searches with `fga:*`.
+- **Fast tests.** Swap in `Fga::fake()` to test authorization without a PostgreSQL connection.
 
 ## Requirements
 

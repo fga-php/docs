@@ -715,6 +715,25 @@ html.dark .fga-content .prose table img[src$="/github.svg"] {
     color: var(--fga-accent);
 }
 
+.fga-dropdown-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.fga-dropdown-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+}
+
+.fga-dropdown-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .fga-dropdown-menu small {
     color: var(--fga-muted);
     font-family: var(--fga-mono);
@@ -900,6 +919,9 @@ body#app.fga-app {
 }
 
 .fga-tool-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-bottom: 1.2rem;
     color: var(--fga-gold);
     font-family: var(--fga-mono);
@@ -907,6 +929,40 @@ body#app.fga-app {
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+}
+
+.fga-tool-kicker-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    color: var(--fga-gold);
+}
+
+.fga-tool-kicker-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fga-tool-heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 1.3rem);
+}
+
+.fga-tool-logo {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: clamp(2.2rem, 6vw, 4rem);
+    height: clamp(2.2rem, 6vw, 4rem);
+    color: #f9fafb;
+}
+
+.fga-tool-logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .fga-tool-title {
@@ -1135,6 +1191,25 @@ body#app.fga-app {
 
 .fga-mobile-menu a:last-child {
     border-bottom: 0;
+}
+
+.fga-mobile-menu-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.fga-mobile-menu-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.fga-mobile-menu-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .fga-mobile-menu small {

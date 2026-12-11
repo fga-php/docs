@@ -13,7 +13,7 @@ FGA PHP is a set of PHP packages for fine-grained authorization. It gives applic
 There are two choices to make:
 
 1. **Your framework.** Laravel has a first-class integration today. Other frameworks can use the core packages directly.
-2. **Your FGA backend.** Melange is available today. OpenFGA, AuthZEN, and SpiceDB are supported directions, not finished packages.
+2. **Your FGA backend.** Melange is available today. OpenFGA and AuthZEN are supported directions, not finished packages.
 
 - **[Laravel + Melange](/melange/laravel/latest/docs/)** — The fastest path. Install one package and let PostgreSQL answer authorization questions.
 - **[Choose your stack](/guides/choose-your-stack)** — A decision guide for frameworks, engines, and the combinations that exist.

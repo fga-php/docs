@@ -30,9 +30,8 @@ Keeping those axes separate is what lets a Symfony integration reuse Melange, an
 | --- | --- | --- |
 | OpenFGA | Service | Centralized, multi-language authorization with stores and model IDs |
 | AuthZEN | Protocol adapter | Standard PEP/PDP boundary; works with any compliant PDP |
-| SpiceDB | Database | Zanzibar-inspired consistency model and gRPC ecosystem |
 
-Each has a concept page: [OpenFGA](/openfga), [AuthZEN](/authzen), [SpiceDB](/spicedb).
+Each has a concept page: [OpenFGA](/openfga), [AuthZEN](/authzen).
 
 ## Wanted integrations
 

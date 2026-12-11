@@ -122,7 +122,6 @@ Real models add groups, parent folders, usersets, intersections, exclusions, and
 | **OpenFGA** | An authorization service with a relationship model |
 | **Melange** | A compiler that turns an OpenFGA model into PostgreSQL functions |
 | **AuthZEN** | An API standard between an enforcement point and a decision point |
-| **SpiceDB** | A Zanzibar-inspired authorization database |
 
 They overlap in vocabulary, not in implementation. This project gives them a shared PHP request/response vocabulary through `Fga\Evaluator`.
 

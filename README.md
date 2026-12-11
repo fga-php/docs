@@ -56,8 +56,7 @@ _pages/
 ├── index.blade.php                Landing
 ├── melange/                       Tool and framework homes
 ├── openfga/
-├── authzen/
-└── spicedb/
+└── authzen/
 
 _media/fga.css                     Design system
 resources/views/fga/               Topbar, sidebar, TOC, and landing partials

@@ -100,6 +100,7 @@ return [
         ],
         'openfga' => [
             'name' => 'OpenFGA',
+            'icon' => 'openfga',
             'tagline' => 'A centralized authorization service.',
             'description' => 'OpenFGA is the CNCF relationship-based authorization service inspired by Google Zanzibar. It stores tuples and a model, and answers checks through a centralized HTTP and gRPC API.',
             'status' => 'wanted',
@@ -112,6 +113,7 @@ return [
         ],
         'authzen' => [
             'name' => 'AuthZEN',
+            'icon' => 'authzen',
             'tagline' => 'A standard decision boundary.',
             'description' => 'AuthZEN is the OpenID Foundation standard for the API between a Policy Enforcement Point and a Policy Decision Point. It standardizes the request and the decision, not the policy engine.',
             'status' => 'wanted',
@@ -119,18 +121,6 @@ return [
             'links' => [
                 ['label' => 'AuthZEN Authorization API 1.0', 'url' => 'https://openid.github.io/authzen/'],
                 ['label' => 'OpenID AuthZEN working group', 'url' => 'https://openid.net/wg/authzen/'],
-            ],
-            'frameworks' => [],
-        ],
-        'spicedb' => [
-            'name' => 'SpiceDB',
-            'tagline' => 'A Zanzibar-inspired authorization database.',
-            'description' => 'SpiceDB is an open-source authorization database with its own schema language, relationship model, gRPC API, and consistency controls.',
-            'status' => 'wanted',
-            'status_label' => 'Client wanted',
-            'links' => [
-                ['label' => 'SpiceDB documentation', 'url' => 'https://authzed.com/docs'],
-                ['label' => 'SpiceDB on GitHub', 'url' => 'https://github.com/authzed/spicedb'],
             ],
             'frameworks' => [],
         ],

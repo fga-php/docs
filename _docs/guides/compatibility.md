@@ -25,11 +25,11 @@ All packages are pre-1.0. A minor release may contain a breaking change. Pin con
 
 ## Framework integrations
 
-| Framework | Melange | OpenFGA | AuthZEN | SpiceDB |
-| --- | --- | --- | --- | --- |
-| Laravel | Available | Wanted | Wanted | Wanted |
-| Symfony | Base only | Wanted | Wanted | Wanted |
-| Tempest | Base only | Wanted | Wanted | Wanted |
+| Framework | Melange | OpenFGA | AuthZEN |
+| --- | --- | --- | --- |
+| Laravel | Available | Wanted | Wanted |
+| Symfony | Base only | Wanted | Wanted |
+| Tempest | Base only | Wanted | Wanted |
 
 **Available** means there is a package with a documented integration path. **Base only** means the core packages work, but no framework-specific adapter exists. **Wanted** means there is no package; the concept page and contribution guide explain the target.
 

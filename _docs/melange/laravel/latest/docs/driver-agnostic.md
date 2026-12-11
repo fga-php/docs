@@ -128,7 +128,7 @@ $this->assertTrue(Fga::allows($alice, 'can_read', $document));
 
 ## When to use this package alone
 
-- You are writing a driver package for OpenFGA, AuthZEN, SpiceDB, or an internal service.
+- You are writing a driver package for OpenFGA, AuthZEN, or an internal service.
 - You want to use `Fga::fake()` in tests before choosing a backend.
 - You are prototyping a Laravel integration for a non-Melange backend.
 

@@ -71,8 +71,7 @@ _pages/
 ├── index.blade.php                Landing
 ├── melange/                        Tool and framework homes
 ├── openfga/
-├── authzen/
-└── spicedb/
+└── authzen/
 
 _media/fga.css                     Design system
 resources/views/fga/               Topbar, sidebar, TOC, and landing partials
@@ -87,8 +86,8 @@ bin/build-redirects.php            Legacy URL redirects
 
 1. Add the tool to `config/documentation.php`.
 2. Add a tool icon partial under `resources/views/fga/icons/` and set its
-   `icon` key in the tool entry. The icon appears beside the tool name in the
-   docs sidebar.
+   `icon` key in the tool entry. The icon appears in tool cards, the topbar,
+   and the docs sidebar.
 3. Add a tool home under `_pages/<tool>/index.blade.php`.
 4. When a client exists, add framework entries and a docs tree under
    `_docs/<tool>/<framework>/latest/docs/`.

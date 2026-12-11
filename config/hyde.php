@@ -218,7 +218,7 @@ return [
 
     'meta' => [
         Meta::name('description', 'Fine-grained authorization for PHP: framework integrations, FGA clients, and the ideas behind them.'),
-        Meta::name('keywords', 'FGA, authorization, OpenFGA, Melange, AuthZEN, SpiceDB, Laravel, PHP'),
+        Meta::name('keywords', 'FGA, authorization, OpenFGA, Melange, AuthZEN, Laravel, PHP'),
         Meta::name('generator', 'HydePHP v'.Hyde\Hyde::version()),
         Meta::property('site_name', env('SITE_NAME', 'FGA PHP')),
     ],

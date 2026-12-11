@@ -4,12 +4,18 @@
     $latest = $latestKey !== null ? $versions[$latestKey] : [];
     $docsUrl = "/{$toolSlug}/{$frameworkSlug}/" . ($latestKey ?? 'latest') . '/docs/';
     $version = $latest['package_version'] ?? '';
+    $toolIcon = $tool['icon'] ?? null;
 @endphp
 
 <section class="fga-tool-hero">
     <div class="fga-tool-wrap">
         <div class="fga-tool-hero-inner">
-            <div class="fga-tool-kicker">{{ $tool['name'] }} / {{ $framework['name'] }}</div>
+            <div class="fga-tool-kicker">
+                @if($toolIcon && view()->exists('fga.icons.' . $toolIcon))
+                    <span class="fga-tool-kicker-icon">@include('fga.icons.' . $toolIcon)</span>
+                @endif
+                {{ $tool['name'] }} / {{ $framework['name'] }}
+            </div>
             <h1 class="fga-tool-title">{{ $framework['name'] }} + {{ $tool['name'] }}</h1>
             <p class="fga-tool-lede">
                 {{ $framework['name'] }} integration for {{ $tool['name'] }}.

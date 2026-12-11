@@ -27,14 +27,12 @@ These guides are tool-independent. They explain the FGA model, help you translat
 
 ## Engines and protocols
 
-- [Choosing an engine](/guides/choosing-an-engine) — Melange, OpenFGA, AuthZEN, and SpiceDB compared.
+- [Choosing an engine](/guides/choosing-an-engine) — Melange, OpenFGA, and AuthZEN compared.
 - [OpenFGA](/guides/openfga) — the centralized relationship-based authorization service.
 - [AuthZEN](/guides/authzen) — the standard PEP/PDP decision API.
-- [SpiceDB](/guides/spicedb) — the Zanzibar-inspired authorization database.
 
 ## Tools
 
 - [Melange](/melange) — PostgreSQL-native authorization, available now.
 - [OpenFGA](/openfga) — client wanted.
 - [AuthZEN](/authzen) — adapter wanted.
-- [SpiceDB](/spicedb) — client wanted.

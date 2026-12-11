@@ -7,13 +7,19 @@
         ? "/{$slug}/{$firstFramework}/{$firstVersion}/docs/"
         : "/guides/{$slug}";
     $status = ($tool['status'] ?? 'wanted') === 'available' ? 'is-available' : 'is-wanted';
+    $toolIcon = $tool['icon'] ?? null;
 @endphp
 
 <section class="fga-tool-hero">
     <div class="fga-tool-wrap">
         <div class="fga-tool-hero-inner">
             <div class="fga-tool-kicker">FGA tool / {{ $tool['status_label'] }}</div>
-            <h1 class="fga-tool-title">{{ $tool['name'] }}</h1>
+            <div class="fga-tool-heading">
+                @if($toolIcon && view()->exists('fga.icons.' . $toolIcon))
+                    <span class="fga-tool-logo">@include('fga.icons.' . $toolIcon)</span>
+                @endif
+                <h1 class="fga-tool-title">{{ $tool['name'] }}</h1>
+            </div>
             <p class="fga-tool-lede">{{ $tool['description'] }}</p>
             <div class="fga-tool-meta">
                 <span class="fga-status {{ $status }}">{{ $tool['status_label'] }}</span>

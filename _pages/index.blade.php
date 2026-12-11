@@ -20,7 +20,9 @@
             .fga-title { font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0; }
             .fga-tagline { font-size: 1.2rem; line-height: 1.7; color: #c7cbd1; margin: 1.5rem 0 0; max-width: 42rem; }
             .fga-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-            .fga-btn { display: inline-flex; align-items: center; padding: .8rem 1.1rem; border-radius: .5rem; font-weight: 700; text-decoration: none; }
+            .fga-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.1rem; border-radius: .5rem; font-weight: 700; text-decoration: none; }
+            .fga-btn-icon { display: inline-flex; width: 1rem; height: 1rem; }
+            .fga-btn-icon svg { display: block; width: 100%; height: 100%; }
             .fga-btn-primary { background: #f5c542; color: #111318; }
             .fga-btn-primary:hover { background: #ffd968; }
             .fga-btn-ghost { border: 1px solid rgba(255,255,255,.22); color: #f9fafb; }
@@ -35,7 +37,10 @@
             .dark .fga-card { background: #111827; border-color: #374151; }
             .dark .fga-card:hover { border-color: #6b7280; }
             .fga-card-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-            .fga-card strong { display: block; font-size: 1.08rem; margin-bottom: .1rem; }
+            .fga-card-heading { display: flex; align-items: center; gap: .65rem; min-width: 0; }
+            .fga-card-icon { display: inline-flex; flex: 0 0 auto; width: 1.45rem; height: 1.45rem; }
+            .fga-card-icon svg { display: block; width: 100%; height: 100%; }
+            .fga-card strong { display: block; font-size: 1.08rem; margin-bottom: 0; }
             .fga-card span { color: #6b7280; font-size: .95rem; line-height: 1.55; }
             .dark .fga-card span { color: #9ca3af; }
             .fga-card-status { flex: 0 0 auto; padding: .24rem .4rem; border: 1px solid currentColor; border-radius: .2rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; letter-spacing: .06em; text-transform: uppercase; color: #d9a72e; }
@@ -67,7 +72,10 @@
                     The same contracts connect Melange today and the next FGA engine tomorrow.
                 </p>
                 <div class="fga-actions">
-                    <a class="fga-btn fga-btn-primary" href="/melange">Start with Melange</a>
+                    <a class="fga-btn fga-btn-primary" href="/melange">
+                        <span class="fga-btn-icon">@include('fga.icons.melange')</span>
+                        Start with Melange
+                    </a>
                     <a class="fga-btn fga-btn-ghost" href="/guides/fine-grained-authorization">Understand FGA</a>
                 </div>
             </div>
@@ -87,7 +95,12 @@
                     @endphp
                     <a class="fga-card" href="/{{ $slug }}">
                         <div class="fga-card-top">
-                            <strong>{{ $tool['name'] }}</strong>
+                            <div class="fga-card-heading">
+                                @if(($tool['icon'] ?? null) && view()->exists('fga.icons.' . $tool['icon']))
+                                    <span class="fga-card-icon">@include('fga.icons.' . $tool['icon'])</span>
+                                @endif
+                                <strong>{{ $tool['name'] }}</strong>
+                            </div>
                             <span class="fga-card-status {{ $status }}">{{ $tool['status_label'] ?? '' }}</span>
                         </div>
                         <span>{{ $tool['description'] ?? '' }}</span>
@@ -169,7 +182,6 @@ $decision = $client->evaluate(Fga\Evaluation\request(
                 <li><a href="https://openfga.dev/docs/fga">OpenFGA: Fine-grained authorization</a></li>
                 <li><a href="https://melange.sh/docs">Melange documentation</a></li>
                 <li><a href="https://openid.github.io/authzen/">AuthZEN Authorization API 1.0</a></li>
-                <li><a href="https://authzed.com/docs">SpiceDB documentation</a></li>
             </ul>
         </div>
     </section>

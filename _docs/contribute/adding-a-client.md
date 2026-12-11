@@ -1,6 +1,6 @@
 ---
 title: "Add an FGA client"
-description: "Build and publish a PHP client for OpenFGA, AuthZEN, SpiceDB, or another authorization backend."
+description: "Build and publish a PHP client for OpenFGA, AuthZEN, or another authorization backend."
 navigation:
   group: "Contributing"
   priority: 20
@@ -17,7 +17,7 @@ This guide is for package authors. It describes the shape of a new client packag
 | `fga-php/{engine}` | The client for the backend |
 | `fga-php/{engine}-laravel` | Optional driver package for Laravel |
 
-Examples: `fga-php/openfga`, `fga-php/authzen`, `fga-php/spicedb`, then `fga-php/openfga-laravel`.
+Examples: `fga-php/openfga`, `fga-php/authzen`, then `fga-php/openfga-laravel`.
 
 An AuthZEN adapter may be named after the protocol if it targets the standard rather than one PDP. Document which PDPs it has been tested against.
 

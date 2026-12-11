@@ -22,7 +22,7 @@ Install `fga-php/melange-laravel` and follow the [Laravel + Melange guide](/mela
 
 ### “I have a Laravel app, but I want a different engine”
 
-Use `fga-php/laravel` for the framework layer and register a driver with `Fga::extend()`. There is no packaged OpenFGA, AuthZEN, or SpiceDB driver yet; see [Laravel framework](/melange/laravel).
+Use `fga-php/laravel` for the framework layer and register a driver with `Fga::extend()`. There is no packaged OpenFGA or AuthZEN driver yet; see [Laravel framework](/melange/laravel).
 
 ### “I have a Symfony or Tempest app”
 
@@ -42,12 +42,12 @@ An AuthZEN adapter would fit the core contracts unusually well. There is no pack
 
 ## Availability at a glance
 
-| Framework | Melange | OpenFGA | AuthZEN | SpiceDB |
-| --- | --- | --- | --- | --- |
-| Laravel | **`melange-laravel`** | Wanted | Wanted | Wanted |
-| Symfony | Base packages only | Wanted | Wanted | Wanted |
-| Tempest | Base packages only | Wanted | Wanted | Wanted |
-| Framework-agnostic PHP | **`melange`** | Wanted | Wanted | Wanted |
+| Framework | Melange | OpenFGA | AuthZEN |
+| --- | --- | --- | --- |
+| Laravel | **`melange-laravel`** | Wanted | Wanted |
+| Symfony | Base packages only | Wanted | Wanted |
+| Tempest | Base packages only | Wanted | Wanted |
+| Framework-agnostic PHP | **`melange`** | Wanted | Wanted |
 
 The full package and capability matrix lives in [Compatibility](/guides/compatibility).
 

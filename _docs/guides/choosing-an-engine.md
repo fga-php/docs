@@ -1,6 +1,6 @@
 ---
 title: "Choosing an engine"
-description: "A practical comparison of Melange, OpenFGA, AuthZEN, and SpiceDB for PHP applications."
+description: "A practical comparison of Melange, OpenFGA, and AuthZEN for PHP applications."
 navigation:
   group: "Engines & Protocols"
   priority: 90
@@ -12,16 +12,16 @@ There is no single best FGA engine. The right choice depends on where authorizat
 
 ## The short comparison
 
-| | Melange | OpenFGA | AuthZEN | SpiceDB |
-| --- | --- | --- | --- | --- |
-| **What it is** | OpenFGA-to-PostgreSQL compiler | Authorization service | PEP/PDP API standard | Authorization database |
-| **Where data lives** | Your PostgreSQL tables | OpenFGA datastore | Your PDP | SpiceDB datastore |
-| **Extra service** | No | Yes | Depends on the PDP | Yes |
-| **Model language** | OpenFGA DSL | OpenFGA DSL | Not defined | SpiceDB schema |
-| **Transactional checks** | Yes, same connection | No | Depends on PDP | No |
-| **Multi-language** | Via SQL | Yes | Yes, if PDP supports it | Yes |
-| **PHP client today** | **Available** | Wanted | Wanted | Wanted |
-| **Laravel integration** | **Available** | Wanted | Wanted | Wanted |
+| | Melange | OpenFGA | AuthZEN |
+| --- | --- | --- | --- |
+| **What it is** | OpenFGA-to-PostgreSQL compiler | Authorization service | PEP/PDP API standard |
+| **Where data lives** | Your PostgreSQL tables | OpenFGA datastore | Your PDP |
+| **Extra service** | No | Yes | Depends on the PDP |
+| **Model language** | OpenFGA DSL | OpenFGA DSL | Not defined |
+| **Transactional checks** | Yes, same connection | No | Depends on PDP |
+| **Multi-language** | Via SQL | Yes | Yes, if PDP supports it |
+| **PHP client today** | **Available** | Wanted | Wanted |
+| **Laravel integration** | **Available** | Wanted | Wanted |
 
 ## Choose Melange when…
 
@@ -48,19 +48,12 @@ The PHP client does not exist yet. If you need it now, budget for building it or
 - You need standardized search endpoints and batch semantics.
 - You can accept that AuthZEN does not define the policy model or storage.
 
-AuthZEN is not an alternative to OpenFGA or SpiceDB in the same category. It is the contract between your application and whichever PDP you use. Some PDPs may expose AuthZEN; others expose their own API.
-
-## Choose SpiceDB when…
-
-- You want a Zanzibar-inspired authorization database.
-- You need its consistency model and gRPC API.
-- You are already in the AuthZed ecosystem.
-- You are comfortable operating a dedicated authorization service.
+AuthZEN is not an alternative to OpenFGA in the same category. It is the contract between your application and whichever PDP you use. Some PDPs may expose AuthZEN; others expose their own API.
 
 ## A decision checklist
 
 1. **Where is the source of truth for relationships?**
-   Existing PostgreSQL tables → Melange. A separate authorization store → OpenFGA or SpiceDB.
+   Existing PostgreSQL tables → Melange. A separate authorization store → OpenFGA.
 2. **How many services ask the question?**
    One Laravel app → Melange. Many services → a centralized service.
 3. **Do checks need to see uncommitted data?**
@@ -70,7 +63,7 @@ AuthZEN is not an alternative to OpenFGA or SpiceDB in the same category. It is 
 5. **What PHP support exists today?**
    Only Melange. Everything else needs a client or direct API integration.
 6. **Who operates it?**
-   A database team may prefer Melange; a platform team may prefer OpenFGA or SpiceDB.
+   A database team may prefer Melange; a platform team may prefer OpenFGA.
 
 > **You can start small and keep the boundary**
 >
@@ -85,7 +78,6 @@ AuthZEN is not an alternative to OpenFGA or SpiceDB in the same category. It is 
 | Laravel + custom driver | Available via `Fga::extend()` |
 | OpenFGA | Client wanted |
 | AuthZEN | Adapter wanted |
-| SpiceDB | Client wanted |
 | Symfony/Tempest + Melange | Base packages only |
 
 See [Compatibility](/guides/compatibility) for the full matrix.
@@ -96,4 +88,3 @@ See [Compatibility](/guides/compatibility) for the full matrix.
 - [OpenFGA: Learn authorization](https://openfga.dev/docs/learn)
 - [Melange documentation](https://melange.sh/docs)
 - [AuthZEN Authorization API 1.0](https://openid.github.io/authzen/)
-- [SpiceDB documentation](https://authzed.com/docs)

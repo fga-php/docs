@@ -20,7 +20,12 @@
                 <div class="fga-dropdown-menu" x-show="open" x-cloak>
                     @foreach($tools as $slug => $tool)
                         <a href="/{{ $slug }}" @class(['is-active' => ($context['tool'] ?? null) === $slug])>
-                            <span>{{ $tool['name'] }}</span>
+                            <span class="fga-dropdown-label">
+                                @if(($tool['icon'] ?? null) && view()->exists('fga.icons.' . $tool['icon']))
+                                    <span class="fga-dropdown-icon">@include('fga.icons.' . $tool['icon'])</span>
+                                @endif
+                                {{ $tool['name'] }}
+                            </span>
                             <small>{{ $tool['status_label'] ?? '' }}</small>
                         </a>
                     @endforeach
